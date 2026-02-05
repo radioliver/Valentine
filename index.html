@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>💘 Valentin kérdés 💘</title>
+
+<style>
+@keyframes float {
+    from { transform: translateY(0); opacity: 0.7; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #ff0055;
+    text-shadow: 0 0 10px white;
+    margin-bottom: 30px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* távolság a gombok között */
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+    position: relative; /* a hover mozgáshoz szükséges */
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #ff0055, #ff7aa2);
+    color: white;
+}
+
+#noBtn {
+    background: linear-gradient(45deg, #444, #777);
+    color: white;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+}
+
+.popup img {
+    max-width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px hotpink;
+    margin-bottom: 20px;
+}
+
+.popup h2 {
+    font-size: 2rem;
+    text-shadow: 0 0 10px pink;
+}
+
+.popup button {
+    margin-top: 20px;
+    background: white;
+    color: black;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💘 Lennél-e a Valentínom? 💘</h1>
+
+<div class="button-container">
+    <button id="yesBtn">Igen 💖</button>
+    <button id="noBtn">Nem 💔</button>
+</div>
+
+<div class="popup" id="popup">
+    <img id="popupImg">
+    <h2 id="popupText"></h2>
+    <button onclick="closePopup()">Bezárás</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const popup = document.getElementById("popup");
+const popupImg = document.getElementById("popupImg");
+const popupText = document.getElementById("popupText");
+
+let tries = 0;
+
+// IGEN gomb ugrálása
+function moveYesButton() {
+    const containerRect = document.querySelector('.button-container').getBoundingClientRect();
+    const padding = 20;
+
+    const maxX = window.innerWidth - yesBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - yesBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    yesBtn.style.position = "fixed"; // ideiglenes fixed a mozgáshoz
+    yesBtn.style.left = x + "px";
+    yesBtn.style.top = y + "px";
+}
+
+yesBtn.addEventListener("mouseover", () => {
+    tries++;
+
+    if (tries === 10) {
+        showPopup("igen.jpeg", "Na mi van Nóra nem megy? 😏💘");
+    } else if (tries === 30) {
+        showPopup("igen.jpeg", "Hát te nem adod fel egy könnyen 😂💖");
+    }else if (tries === 40) {
+        showPopup("igen.jpeg", "Azt hiszed ha tovább próbálkozol sikerül?😂😂");
+    }else if (tries === 50) {
+        showPopup("fuck.jpeg", "Reménytelen a helyzet!😂😂");
+    }
+    
+
+    moveYesButton();
+});
+
+noBtn.addEventListener("click", () => {
+    showPopup("nem.jpeg", "Jó választás… 😌");
+});
+
+function showPopup(img, text) {
+    popupImg.src = img;
+    popupText.innerText = text;
+    popup.style.display = "flex";
+}
+
+function closePopup() {
+    popup.style.display = "none";
+}
+
+// lebegő szívek
+function spawnHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = Math.random() * 30 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+
+window.onload = () => {
+    spawnHearts();
+};
+</script>
+
+</body>
+</html>
